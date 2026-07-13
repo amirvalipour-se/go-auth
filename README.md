@@ -78,23 +78,23 @@ Instead, we issue **tokens** that:
 
 ```
                     ┌─────────────────────────────┐
-                    │         HTTP Client          │
-                    │    (curl, browser, app)      │
+                    │         HTTP Client         │
+                    │    (curl, browser, app)     │
                     └──────────────┬──────────────┘
                                    │
                     ┌──────────────▼──────────────┐
-                    │       Router (Chi)           │
-                    │   Which handler handles /me? │
+                    │       Router (Chi)          │
+                    │   Which handler handles /me?│
                     └──────────────┬──────────────┘
                                    │
                     ┌──────────────▼──────────────┐
-                    │      Middleware              │
-                    │  ┌────────────────────────┐  │
-                    │  │ 1. Extract Bearer token│  │
-                    │  │ 2. Verify JWT          │  │
-                    │  │ 3. Find session in Redis│ │
-                    │  │ 4. Attach user to ctx  │  │
-                    │  └────────────────────────┘  │
+                    │      Middleware             │
+                    │  ┌────────────────────────┐ │
+                    │  │ 1. Extract Bearer token│ │
+                    │  │ 2. Verify JWT          │ │
+                    │  │ 3. Find session Redis  │ │
+                    │  │ 4. Attach user to ctx  │ │
+                    │  └────────────────────────┘ │
                     └──────────────┬──────────────┘
                                    │
                     ┌──────────────▼──────────────┐
@@ -104,13 +104,13 @@ Instead, we issue **tokens** that:
                                    │
                     ┌──────────────▼──────────────┐
                     │        Service              │
-                    │  Business logic lives here   │
+                    │  Business logic lives here  │
                     └──────┬──────────────┬───────┘
                            │              │
               ┌────────────▼──┐    ┌──────▼────────────┐
-              │   Repository  │    │   Auth Domain      │
-              │ (Postgres/    │    │   (Pure logic,     │
-              │  Redis)       │    │    no database)    │
+              │   Repository  │    │   Auth Domain     │
+              │ (Postgres/    │    │   (Pure logic,    │
+              │  Redis)       │    │    no database)   │
               └───────────────┘    └───────────────────┘
 ```
 
