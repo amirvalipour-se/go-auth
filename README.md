@@ -293,17 +293,17 @@ Every authenticated request passes through this flow:
 ```
 ┌─────────────────────────────────────────────────┐
 │ 1. Read "Authorization: Bearer <token>" header  │
-│    ↓                                             │
+│    ↓                                            │
 │ 2. Verify JWT signature + expiration            │
-│    ↓                                             │
+│    ↓                                            │
 │ 3. Extract SID (session ID) from token          │
-│    ↓                                             │
+│    ↓                                            │
 │ 4. Look up session in Redis                     │
-│    ↓                                             │
+│    ↓                                            │
 │ 5. Check if session is revoked                  │
-│    ↓                                             │
+│    ↓                                            │
 │ 6. Attach userID + sessionID to request context │
-│    ↓                                             │
+│    ↓                                            │
 │ 7. Pass to handler                              │
 └─────────────────────────────────────────────────┘
 ```
